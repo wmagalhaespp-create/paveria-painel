@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paveria Botafogo — Plano de conversão do iFood</title>
+<style>
+  :root{
+    --bg:#fcfcfb; --surf:#ffffff; --linha:#e6e4e0;
+    --ink:#1a1a19; --ink2:#55524d; --ink3:#86827b;
+    --barra:#2a78d6; --acento:#eb6834; --real:#f4f2ee;
+    --pos:#1f7a4d; --debate:#9a6a16;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1a1a19; --surf:#232321; --linha:#38372f;
+      --ink:#f2f0ec; --ink2:#b5b1a8; --ink3:#86827b;
+      --barra:#3987e5; --acento:#d95926; --real:#2b2a27;
+      --pos:#4fb07a; --debate:#d6a44e;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1a1a19; --surf:#232321; --linha:#38372f;
+    --ink:#f2f0ec; --ink2:#b5b1a8; --ink3:#86827b;
+    --barra:#3987e5; --acento:#d95926; --real:#2b2a27;
+    --pos:#4fb07a; --debate:#d6a44e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 16px 80px}
+  h1{font-size:29px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--ink3);font-size:14px;margin:0 0 36px}
+  h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);
+    margin:0 0 16px;font-weight:600}
+  .card{background:var(--surf);border:1px solid var(--linha);border-radius:14px;
+    padding:24px 24px;margin:0 0 18px}
+  .card.teste{border-color:var(--acento)}
+  .card.deb{border-color:var(--debate)}
+  p{margin:0 0 12px;color:var(--ink2)}
+  p:last-child{margin-bottom:0}
+  b{color:var(--ink);font-weight:650}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 18px}
+  .tile{background:var(--surf);border:1px solid var(--linha);border-radius:14px;padding:18px}
+  .tile .rot{font-size:12px;color:var(--ink3);margin-bottom:8px}
+  .tile .val{font-size:23px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+  .tile .pe{font-size:12px;color:var(--ink3);margin-top:7px}
+  .tile .val.ac{color:var(--acento)} .tile .val.po{color:var(--pos)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:2px 0 0}
+  th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--ink3);font-weight:600;padding:0 12px 9px 0;border-bottom:1px solid var(--linha);vertical-align:bottom}
+  td{padding:13px 12px 13px 0;border-bottom:1px solid var(--linha);color:var(--ink2);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td .ac{color:var(--ink);font-weight:650}
+  .num{color:var(--acento);font-weight:700;font-variant-numeric:tabular-nums}
+  .quem{white-space:nowrap;font-size:13px;color:var(--ink3)}
+  .faixa{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14.5px}
+  .faixa:last-child{border-bottom:none}
+  .faixa b{font-variant-numeric:tabular-nums}
+  .alvo{color:var(--acento)}
+  ul{margin:0;padding-left:20px;color:var(--ink2)}
+  li{margin:0 0 8px} li:last-child{margin-bottom:0}
+  .selo{display:inline-block;font-size:11px;font-weight:650;letter-spacing:.04em;
+    padding:2px 9px;border-radius:999px;background:var(--real);color:var(--ink2);margin-left:8px}
+  .selo.t{background:var(--acento);color:#fff} .selo.d{background:var(--debate);color:#fff}
+  .rodape{font-size:12px;color:var(--ink3);margin:30px 0 0;line-height:1.7}
+  @media (max-width:600px){ h1{font-size:24px} .wrap{padding:36px 16px 64px} .quem{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Paveria Botafogo, plano de conversão do iFood</h1>
+  <p class="sub">Transformar o tráfego que já chega em mais pedido, mexendo na loja, não na verba. Novembro/2026.</p>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="rot">Conversão da loja</div>
+      <div class="val">8,4%</div>
+      <div class="pe">dos visitantes fecham pedido (01/08 a 13/10)</div>
+    </div>
+    <div class="tile">
+      <div class="rot">O gargalo</div>
+      <div class="val ac">2 em 3</div>
+      <div class="pe">saem sem abrir nenhum item</div>
+    </div>
+    <div class="tile">
+      <div class="rot">O que cada ponto vale</div>
+      <div class="val po">~R$ 5 mil</div>
+      <div class="pe">a mais por mês, a cada +1 ponto de conversão</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>A situação, em uma frase</h2>
+    <p class="forte" style="color:var(--ink);font-size:16px">A loja recebe visita de sobra, <b>mas de cada 3 pessoas que entram, só 1 abre algum item</b> (6.109 de 18.668 visitas, 01/08 a 13/10). A maioria sai já na primeira tela, e a conversão geral fica em <b>8,4%</b>.</p>
+    <p>Isso quer dizer que o gargalo hoje <b>não é verba</b> (botar mais dinheiro só traz mais visita que não abre a loja). O gargalo é <b>o que a pessoa vê quando chega</b>: a capa, a ordem dos itens e as fotos. Arrumando a vitrine, o mesmo tráfego de hoje vira mais pedido, sem gastar um real a mais.</p>
+  </div>
+
+  <div class="card">
+    <h2>Por onde começar <span class="selo">pra conseguir medir</span></h2>
+    <p>Antes de mexer, duas coisas, senão a gente não sabe o que fez efeito:</p>
+    <ul>
+      <li><b>Segurar o lance do anúncio</b> em torno de <b>R$ 0,68</b> e o teto, como indicação, em torno de <b>R$ 117/dia</b> durante os testes. Subir o lance trouxe mais visita, mas <b>o retorno por real caiu</b> (ROAS de 6,2x pra 3,4x), sem acelerar o pedido na mesma proporção.</li>
+      <li><b>Passar pra gente:</b> o export novo do cardápio (de 14/10 pra cá), um print da <b>primeira tela</b> da loja como está hoje, e a <b>margem</b> dos itens (pra fechar os preços de combo com segurança).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>As ações, em ordem de impacto</h2>
+    <table>
+      <tr><th style="width:26px">#</th><th>O que fazer</th><th class="quem">Quem faz</th></tr>
+      <tr>
+        <td class="num">1</td>
+        <td><span class="ac">Capa e primeira tela da loja.</span> É o que mais pesa: <b>7 de cada 10 pedidos</b> do anúncio entram pela "lista de lojas". Capa com os 3 campeões (Duo, Ninho, Galak), tempo de entrega e frete claros.</td>
+        <td class="quem">RISE faz o briefing, Débora aplica</td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td><span class="ac">Foto nova em 5 itens que vendem muito e convertem abaixo da média:</span> Duo Chocolate, Doce de Leite, Chocolate Intenso, Brigadeiro ao Leite e Banoffe (o Oreo entra junto na troca de foto por também converter pouco). <b>Preço não é o problema</b>, é a foto. Close do corte mostrando as camadas, cada sabor com uma textura que o diferencie.</td>
+        <td class="quem">RISE faz o briefing, Débora fotografa</td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td><span class="ac">Ordem das categorias,</span> nesta sequência: Queridinhos, Sabores de Sucesso, Edição Especial, Sobremesas, Chegou visita. E, se o portal deixar, repetir os sabores que mais convertem (Abacaxi com Coco, Maracujá, Queijo com Goiabada) também dentro de "Queridinhos".</td>
+        <td class="quem">RISE define, Débora aplica</td>
+      </tr>
+      <tr>
+        <td class="num">4</td>
+        <td><span class="ac">Limpar a linha de chocolate</span> (hoje tem itens quase iguais competindo entre si): pausar por 30 dias o "Brigadeiro com Doce de Leite", encurtar "Doce de Leite Caseiro e Delicioso" para <b>"Pavê de Doce de Leite"</b>, e abrir cada descrição com uma frase do que diferencia o sabor.</td>
+        <td class="quem">RISE escreve, Débora aplica</td>
+      </tr>
+      <tr>
+        <td class="num">5</td>
+        <td><span class="ac">Combo "Trio dos Queridinhos"</span> (Duo + Ninho + Galak, ou 3 à escolha) por <b>R$ 85 a 89</b> (contra R$ 95,70 avulsos), como primeiro item da loja. O cliente já leva 2 itens por pedido, então o combo casa com o que ele faz.</td>
+        <td class="quem">RISE propõe, preço com a Débora</td>
+      </tr>
+      <tr>
+        <td class="num">6</td>
+        <td><span class="ac">Brownie como adicional.</span> Converte muito bem e quase ninguém vê. Oferecer como complemento opcional nos 3 campeões: não sobe conversão, mas <b>sobe o ticket</b>.</td>
+        <td class="quem">Débora aplica</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card teste">
+    <h2>Um teste à parte: frete grátis acima de R$ 90 <span class="selo t">teste</span></h2>
+    <p><b>O argumento.</b> O ticket médio é ~R$ 73, e boa parte dos pedidos para na faixa de quem leva 2 pavês. Falta pouco pra levarem um terceiro. Um gatilho de <b>"frete grátis acima de R$ 90"</b> dá um motivo concreto pra adicionar mais um item e cruzar essa linha.</p>
+    <p><b>O que a gente faz.</b> Liga a promoção <b>só na área de entrega própria</b> (onde o frete sai ~R$ 8; no Entrega Flex é o dobro, caro demais), por um período fechado (2 a 3 semanas) e com teto de gasto.</p>
+    <p><b>O que a gente mede.</b> A faixa de R$ 60 a 90 encolheu e a de R$ 90+ cresceu? É isso que diz se o cliente mudou de comportamento. Baseline de hoje:</p>
+    <div style="background:var(--real);border-radius:11px;padding:14px 16px;margin:4px 0 14px">
+      <div class="faixa"><span>Abaixo de R$ 60</span><b>43%</b></div>
+      <div class="faixa alvo"><span>R$ 60 a 90 <b style="color:var(--acento)">(o alvo: subir essa gente)</b></span><b>37%</b></div>
+      <div class="faixa"><span>R$ 90 ou mais</span><b>21%</b></div>
+    </div>
+    <p><b>O custo honesto.</b> Quem já passa de R$ 90 na área própria ganha frete grátis sem mudar nada, cerca de <b>R$ 450/mês</b>. Só vale se o deslocamento de ticket cobrir isso, o que depende da margem. Por isso é teste com prazo e teto, não regra fixa, e depende de o portal do iFood liberar essa promoção.</p>
+  </div>
+
+  <div class="card deb">
+    <h2>Em debate (decidir juntos): a Fatia de Torta de Chocolate <span class="selo d">debate</span></h2>
+    <p>Hoje a fatia custa <b>R$ 32,90</b>, mais caro que um <b>pavê inteiro</b> (R$ 27,90), e converte mal (21,5%). Ao lado dos pavês na tela, ela parece cara, e o cliente pula.</p>
+    <p><b>O debate é entre dois caminhos:</b></p>
+    <ul>
+      <li><b>Baixar o preço</b> pra ficar perto ou abaixo do pavê, se a fatia não for maior que ele; ou</li>
+      <li><b>Mostrar que ela é maior</b> (foto do tamanho, "serve 2") e tirar ela de perto dos pavês de 1 porção, pra não ser comparada de frente.</li>
+    </ul>
+    <p>A escolha depende de 2 coisas que a gente ainda não tem: <b>o tamanho real da fatia</b> e a <b>margem</b>. Fica como ponto pra decidir junto.</p>
+  </div>
+
+  <div class="card">
+    <h2>Como vamos medir</h2>
+    <p><b>Uma mudança por vez, ~10 dias cada.</b> É o único jeito de saber o que deu resultado. Se mexer em tudo junto, a gente não aprende nada.</p>
+    <p><b>Sem empilhar desconto.</b> A maioria dos pedidos já sai com promoção; botar mais desconto em item que já vende sozinho só tira margem. A meta é fazer a <b>loja converter melhor</b>, não baratear.</p>
+    <p style="color:var(--ink)">Meta do ciclo: <b>recuperar e subir a conversão da loja</b>, medindo o efeito de cada mudança. Cada ponto a mais vale ~R$ 5 mil/mês.</p>
+  </div>
+
+  <p class="rodape">
+    Números a partir dos relatórios de pedidos e do painel de anúncios do iFood (Portal do Parceiro) e do relatório de cardápio.
+    "Conversão" = visitantes da loja no iFood que concluem um pedido. As estimativas de ganho são projeções sobre o volume atual de visitas, não garantia.
+    Cada bloco é medido isolado antes do próximo.
+  </p>
+
+</div>
+</body>
+</html>
