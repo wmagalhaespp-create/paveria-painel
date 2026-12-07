@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paveria Botafogo iFood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  /* Paveria (sobremesa): neutro quente creme + acento framboesa, ambar pra destaque. Layout em coluna legivel, blocos em cards. */
+  :root{
+    --bg:#f7f3ef; --surf:#ffffff; --surf2:#fbf7f3; --line:#e9e1d8;
+    --ink:#241f1c; --ink2:#6c645c; --ink3:#938a80;
+    --accent:#c2306a; --accent-soft:#f8e4ed;
+    --amber:#b9801a; --amber-soft:#f8edd6;
+    --good:#2f8f5b; --good-soft:#e4f3ea;
+    --bad:#c23b35; --bad-soft:#fbe6e4;
+    --bar:#e3b9cc; --bar-top:#c2306a; --bar-pre:#cdbfd6; --bar-ghost:#ece3ea;
+    --radius:15px;
+    --ff-h:"Space Grotesk",system-ui,sans-serif;
+    --ff-b:"Inter",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#17130f; --surf:#211b16; --surf2:#271f19; --line:#352c23;
+      --ink:#f2ece4; --ink2:#b1a699; --ink3:#8a7e70;
+      --accent:#ef6a9b; --accent-soft:#3a1c28;
+      --amber:#e0a84a; --amber-soft:#302612;
+      --good:#6fcf97; --good-soft:#1d2e22;
+      --bad:#ef6a63; --bad-soft:#341d1b;
+      --bar:#6b3a4e; --bar-top:#ef6a9b; --bar-pre:#4a3f55; --bar-ghost:#2c2230;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#17130f; --surf:#211b16; --surf2:#271f19; --line:#352c23;
+    --ink:#f2ece4; --ink2:#b1a699; --ink3:#8a7e70;
+    --accent:#ef6a9b; --accent-soft:#3a1c28;
+    --amber:#e0a84a; --amber-soft:#302612;
+    --good:#6fcf97; --good-soft:#1d2e22;
+    --bad:#ef6a63; --bad-soft:#341d1b;
+    --bar:#6b3a4e; --bar-top:#ef6a9b; --bar-pre:#4a3f55; --bar-ghost:#2c2230;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--ff-b);line-height:1.5;
+    font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+  img{max-width:100%}
+  .wrap{max-width:960px;margin:0 auto;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:0 64px}
+
+  header.hero{padding-block:34px 18px}
+  .eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 7px}
+  h1{font-family:var(--ff-h);font-weight:700;font-size:clamp(1.8rem,5.2vw,2.6rem);line-height:1.04;margin:0;letter-spacing:-.01em;text-wrap:balance}
+  .sub{color:var(--ink2);margin:9px 0 0;font-size:.95rem;max-width:62ch}
+  .stamp{display:inline-flex;gap:8px;align-items:center;margin-top:15px;font-size:.8rem;color:var(--ink2);
+    background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+  .stamp b{color:var(--ink);font-weight:600}
+
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+  .tile{background:var(--surf);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px}
+  .tile .k{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0}
+  .tile .v{font-family:var(--ff-h);font-weight:700;font-size:1.5rem;margin:7px 0 2px;letter-spacing:-.01em}
+  .tile .n{font-size:.78rem;color:var(--ink3);margin:0}
+  .tile .n.up{color:var(--good)} .tile .n.down{color:var(--bad)}
+
+  section{margin-top:32px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  h2{font-family:var(--ff-h);font-weight:600;font-size:1.22rem;margin:0;letter-spacing:-.01em}
+  .sec-head .note{color:var(--ink3);font-size:.85rem}
+  .card{background:var(--surf);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card+.card{margin-top:12px}
+
+  /* barras mensais */
+  .mrow{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;margin:0 0 9px}
+  .mname{font-size:.82rem;color:var(--ink2);text-align:right;font-weight:600}
+  .mbar-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+  .mbar{height:22px;border-radius:0 5px 5px 0;min-width:4px;background:var(--bar-pre)}
+  .mbar.camp{background:var(--bar)}
+  .mbar.rec{background:var(--bar-top)}
+  .mbar.ghost{background:repeating-linear-gradient(135deg,var(--bar-ghost),var(--bar-ghost) 5px,transparent 5px,transparent 10px);border:1px dashed var(--line)}
+  .mval{font-size:.82rem;color:var(--ink);font-weight:600;white-space:nowrap}
+  .mvar{font-size:.74rem;white-space:nowrap}
+  .mvar.up{color:var(--good)} .mvar.down{color:var(--bad)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:2px 0 16px;font-size:.78rem;color:var(--ink2)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .dot.pre{background:var(--bar-pre)} .dot.camp{background:var(--bar)} .dot.rec{background:var(--bar-top)}
+
+  /* grafico diario dez */
+  .chart{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;align-items:end;height:180px;margin-top:2px}
+  .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;gap:6px}
+  .col .cv{font-size:.7rem;color:var(--ink3);font-weight:600}
+  .cbar{width:100%;max-width:44px;background:var(--bar);border-radius:6px 6px 2px 2px}
+  .col.peak .cbar{background:var(--bar-top)}
+  .col .cl{font-size:.7rem;color:var(--ink3);text-align:center;line-height:1.15}
+  .col .cl b{display:block;color:var(--ink);font-weight:600}
+
+  .rows{display:flex;flex-direction:column}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
+  .row:first-child{border-top:0}
+  .row .lbl{color:var(--ink2)} .row .num{font-weight:600;white-space:nowrap;text-align:right}
+
+  .callout{border-radius:12px;padding:13px 15px;border:1px solid var(--line);background:var(--surf2);margin-top:12px;font-size:.9rem}
+  .callout.warn{background:var(--amber-soft);border-color:transparent}
+  .callout p{margin:0} .callout p+p{margin-top:7px}
+  .tag{font-weight:700;font-size:.72rem;letter-spacing:.03em}
+  .tag.fato{color:var(--accent)} .tag.hip{color:var(--amber)}
+
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:460px}
+  th,td{text-align:right;padding:9px 10px;border-top:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--ink3);font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;border-top:0}
+  tbody tr.now{background:var(--accent-soft)} tbody tr.now td{font-weight:600}
+  .pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px}
+  .pill.good{background:var(--good-soft);color:var(--good)}
+  .pill.warn{background:var(--amber-soft);color:var(--amber)}
+  .pill.bad{background:var(--bad-soft);color:var(--bad)}
+  .pill.on{background:var(--good-soft);color:var(--good)}
+  .pill.off{background:var(--line);color:var(--ink3)}
+
+  /* criativos */
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .creative{background:var(--surf);border:1px solid var(--line);border-radius:13px;overflow:hidden;text-align:left;cursor:pointer;padding:0;color:inherit;font:inherit;transition:border-color .12s}
+  .creative:hover,.creative:focus-visible{border-color:var(--accent);outline:none}
+  .thumb{position:relative;aspect-ratio:4/5;background:var(--surf2);overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
+  .thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .thumb .play::after{content:"";width:0;height:0;border-left:15px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px;
+    filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+  .thumb .st{position:absolute;top:8px;left:8px}
+  .cmeta{padding:10px 11px 12px}
+  .cmeta .cn{font-weight:600;font-size:.82rem;line-height:1.25;margin:0 0 5px}
+  .cmeta .ck{display:flex;gap:10px;font-size:.74rem;color:var(--ink2);flex-wrap:wrap}
+  .cmeta .ck b{color:var(--ink);font-weight:600}
+
+  /* modal */
+  .backdrop{position:fixed;inset:0;background:rgba(20,15,12,.62);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+  .backdrop.open{display:flex}
+  .modal{background:var(--surf);border:1px solid var(--line);border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+  .modal .mtop{display:flex;gap:16px;padding:18px;border-bottom:1px solid var(--line)}
+  .modal .mimg{width:120px;flex:none;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--surf2)}
+  .modal .mimg img{width:100%;height:100%;object-fit:cover}
+  .modal h3{font-family:var(--ff-h);font-size:1.05rem;margin:0 0 8px}
+  .modal .mk{display:flex;flex-direction:column;gap:3px;font-size:.84rem;color:var(--ink2)}
+  .modal .mk b{color:var(--ink)}
+  .modal .mbody{padding:16px 18px;font-size:.9rem;white-space:pre-line;color:var(--ink2)}
+  .modal .mbody h4{font-family:var(--ff-h);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 7px}
+  .mclose{position:sticky;top:0;float:right;background:var(--surf);border:1px solid var(--line);border-radius:999px;width:32px;height:32px;cursor:pointer;color:var(--ink2);font-size:1.1rem;line-height:1;margin:10px 10px -42px 0}
+
+  /* checklist */
+  .check{display:flex;flex-direction:column;gap:12px}
+  .item{background:var(--surf);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;gap:14px}
+  .item .idx{font-family:var(--ff-h);font-weight:700;font-size:1.1rem;color:var(--accent);flex:none;width:24px}
+  .item .ib{min-width:0}
+  .item .ib h3{font-family:var(--ff-h);font-size:1rem;margin:0 0 3px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .item .ib p{margin:4px 0 0;font-size:.9rem;color:var(--ink2)}
+  .item .ib p b{color:var(--ink);font-weight:600}
+
+  .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:.8rem;line-height:1.7}
+
+  @media (max-width:720px){ .tiles{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .chart{height:150px;gap:6px} .mrow{grid-template-columns:48px 1fr} .modal .mtop{flex-direction:column} .modal .mimg{width:100%;aspect-ratio:16/10} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">iFood · Botafogo</p>
+    <h1>Paveria Botafogo</h1>
+    <p class="sub">Painel do iFood Botafogo: faturamento mês a mês, vendas de dezembro, campanha de leads e criativos. Régua de leitura: a própria conta (histórico dela), não benchmark de mercado.</p>
+    <span class="stamp">Atualizado em <b>07/12/2026</b> · iFood 01 a 06/12, campanha ao vivo</span>
+  </header>
+
+  <div class="tiles">
+    <div class="tile">
+      <p class="k">Pedidos (01 a 06/12)</p>
+      <p class="v">162</p>
+      <p class="n">concluídos</p>
+    </div>
+    <div class="tile">
+      <p class="k">Faturamento dez</p>
+      <p class="v">R$ 11.555</p>
+      <p class="n up">R$ 1.926/dia</p>
+    </div>
+    <div class="tile">
+      <p class="k">Ticket médio</p>
+      <p class="v">R$ 71,32</p>
+      <p class="n down">-1,5% vs nov (R$ 72,43)</p>
+    </div>
+    <div class="tile">
+      <p class="k">Projeção do mês</p>
+      <p class="v">~R$ 57k</p>
+      <p class="n">no ritmo de novembro</p>
+    </div>
+  </div>
+
+  <!-- MES A MES -->
+  <section>
+    <div class="sec-head">
+      <h2>Faturamento mês a mês</h2>
+      <span class="note">quanto a loja fechou, do primeiro pedido até agora</span>
+    </div>
+    <div class="card">
+      <div class="legend">
+        <span><i class="dot pre"></i> antes da campanha</span>
+        <span><i class="dot camp"></i> com campanha (desde set)</span>
+        <span><i class="dot rec"></i> recorde do ano</span>
+      </div>
+      <div class="mrow"><div class="mname">Março</div><div class="mbar-wrap"><div class="mbar pre" style="width:12.8%"></div><span class="mval">R$ 6.991</span><span class="mvar" style="color:var(--ink3)">parcial</span></div></div>
+      <div class="mrow"><div class="mname">Abril</div><div class="mbar-wrap"><div class="mbar pre" style="width:21.5%"></div><span class="mval">R$ 11.762</span></div></div>
+      <div class="mrow"><div class="mname">Maio</div><div class="mbar-wrap"><div class="mbar pre" style="width:32.9%"></div><span class="mval">R$ 18.049</span><span class="mvar up">+53,4%</span></div></div>
+      <div class="mrow"><div class="mname">Junho</div><div class="mbar-wrap"><div class="mbar pre" style="width:48.6%"></div><span class="mval">R$ 26.636</span><span class="mvar up">+47,6%</span></div></div>
+      <div class="mrow"><div class="mname">Julho</div><div class="mbar-wrap"><div class="mbar pre" style="width:78.8%"></div><span class="mval">R$ 43.185</span><span class="mvar up">+62,1%</span></div></div>
+      <div class="mrow"><div class="mname">Agosto</div><div class="mbar-wrap"><div class="mbar pre" style="width:73.7%"></div><span class="mval">R$ 40.383</span><span class="mvar down">-6,5%</span></div></div>
+      <div class="mrow"><div class="mname">Setembro</div><div class="mbar-wrap"><div class="mbar camp" style="width:94.8%"></div><span class="mval">R$ 51.985</span><span class="mvar up">+28,7%</span></div></div>
+      <div class="mrow"><div class="mname">Outubro</div><div class="mbar-wrap"><div class="mbar camp" style="width:89.9%"></div><span class="mval">R$ 49.278</span><span class="mvar down">-5,2%</span></div></div>
+      <div class="mrow"><div class="mname">Novembro</div><div class="mbar-wrap"><div class="mbar rec" style="width:100%"></div><span class="mval">R$ 54.827</span><span class="mvar up">+11,3%</span></div></div>
+      <div class="mrow"><div class="mname">Dezembro</div><div class="mbar-wrap"><div class="mbar ghost" style="width:21.1%"></div><span class="mval">R$ 11.555</span><span class="mvar" style="color:var(--ink3)">parcial, proj ~R$ 57k</span></div></div>
+
+      <div class="callout">
+        <p><span class="tag fato">FATO.</span> Depois de cinco meses crescendo (março a julho) e um platô em setembro e outubro, <b>novembro foi o recorde do ano: R$ 54.827</b>, acima de setembro. Dezembro começou acima do ritmo de novembro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENDAS DEZEMBRO -->
+  <section>
+    <div class="sec-head">
+      <h2>Vendas em dezembro</h2>
+      <span class="note">o motor do mês é o fim de semana</span>
+    </div>
+    <div class="card">
+      <div class="chart">
+        <div class="col"><span class="cv">1.537</span><div class="cbar" style="height:51%"></div><span class="cl"><b>01</b>Ter · 22</span></div>
+        <div class="col"><span class="cv">1.406</span><div class="cbar" style="height:46%"></div><span class="cl"><b>02</b>Qua · 18</span></div>
+        <div class="col"><span class="cv">1.259</span><div class="cbar" style="height:41%"></div><span class="cl"><b>03</b>Qui · 19</span></div>
+        <div class="col"><span class="cv">1.721</span><div class="cbar" style="height:57%"></div><span class="cl"><b>04</b>Sex · 23</span></div>
+        <div class="col"><span class="cv">2.594</span><div class="cbar" style="height:85%"></div><span class="cl"><b>05</b>Sáb · 35</span></div>
+        <div class="col peak"><span class="cv">3.038</span><div class="cbar" style="height:100%"></div><span class="cl"><b>06</b>Dom · 45</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="rows">
+        <div class="row"><span class="lbl">Média por dia da semana</span><span class="num">Dom R$ 2.664 · Sáb R$ 2.480 · Sex R$ 1.757</span></div>
+        <div class="row"><span class="lbl">Dias fracos</span><span class="num">Qui R$ 1.224 · Seg R$ 1.274 · Ter R$ 1.482</span></div>
+        <div class="row"><span class="lbl">Ritmo vs novembro</span><span class="num">R$ 1.926/dia vs R$ 1.827/dia</span></div>
+      </div>
+      <div class="callout warn">
+        <p><span class="tag fato">FATO.</span> O incentivo do iFood subiu de R$ 4,39 para R$ 6,27 por pedido (+43%) e o da loja caiu de R$ 3,93 para R$ 0,52. O iFood está bancando a promoção; a loja protegeu a margem.</p>
+        <p><span class="tag hip">HIPÓTESE.</span> Parte da força do fim de semana vem desse subsídio maior do iFood, não só do anúncio. Vale olhar se, quando o iFood tira o subsídio, sábado e domingo seguram.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPANHA META -->
+  <section>
+    <div class="sec-head">
+      <h2>Campanha de leads (Meta)</h2>
+      <span class="note">LP que leva pro iFood · investimento, leads e CPL</span>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Mês</th><th>Investido</th><th>Leads</th><th>CPL</th><th>CTR</th></tr></thead>
+          <tbody>
+            <tr><td>Setembro</td><td>R$ 659</td><td>468</td><td><span class="pill good">R$ 1,41</span></td><td>3,88%</td></tr>
+            <tr><td>Outubro</td><td>R$ 1.000</td><td>600</td><td>R$ 1,67</td><td>2,68%</td></tr>
+            <tr><td>Novembro</td><td>R$ 1.000</td><td>597</td><td>R$ 1,67</td><td>3,21%</td></tr>
+            <tr class="now"><td>Dezembro (01 a 07)</td><td>R$ 199</td><td>80</td><td><span class="pill bad">R$ 2,49</span></td><td>2,79%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <p><span class="tag fato">FATO.</span> O CPL saiu de R$ 1,41 (set) e R$ 1,67 (out/nov) para <b>R$ 2,49 em dezembro</b>: +49% contra o próprio histórico da conta. Parece barato em absoluto, mas comparativamente piorou.</p>
+        <p><span class="tag hip">HIPÓTESE.</span> O criativo campeão está fadigando (CTR caindo) e carrega quase todo o lead. Renovar o corte do campeão e deixar os novos pegarem volume tende a trazer o CPL de volta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRIATIVOS -->
+  <section>
+    <div class="sec-head">
+      <h2>Criativos</h2>
+      <span class="note">últimos 30 dias · toque pra ver a copy e os números</span>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+  </section>
+
+  <!-- ANUNCIO IFOOD -->
+  <section>
+    <div class="sec-head">
+      <h2>Anúncio dentro do iFood</h2>
+      <span class="note">investimento, ROAS e previsão</span>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Mês</th><th>Investido</th><th>Venda via anúncio</th><th>ROAS</th><th>% do fat</th></tr></thead>
+          <tbody>
+            <tr><td>Setembro</td><td>R$ 4.489</td><td>R$ 28.004</td><td><span class="pill good">6,2x</span></td><td>8,6%</td></tr>
+            <tr><td>Outubro</td><td>R$ 2.849</td><td>R$ 17.569</td><td><span class="pill good">6,2x</span></td><td>5,8%</td></tr>
+            <tr class="now"><td>Novembro <span style="color:var(--ink3);font-size:.8em">até 18/11</span></td><td>R$ 4.260</td><td>R$ 14.359</td><td><span class="pill bad">3,4x</span></td><td>12,9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <p><span class="tag fato">FATO.</span> O ROAS caiu de 6,2x (set/out) para 3,4x em novembro, gastando mais (R$ 4.260). A régua da conta pede <b>ROAS ≥ 5x, custo por pedido ≤ R$ 15 e anúncio ≤ ~9% do bruto</b>. Novembro furou a régua.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p style="margin:0 0 10px;font-size:.78rem;color:var(--ink3);font-weight:600;letter-spacing:.04em;text-transform:uppercase">Teto, pace e previsão de investimento</p>
+      <div class="rows">
+        <div class="row"><span class="lbl">Teto configurado hoje</span><span class="num">R$ 380/dia (~R$ 11,4k/mês)</span></div>
+        <div class="row"><span class="lbl">Recomendação RISE</span><span class="num">R$ 117/dia = R$ 3.500/mês</span></div>
+        <div class="row"><span class="lbl">Pace de novembro</span><span class="num" style="color:var(--bad)">~R$ 236/dia → ~R$ 7k/mês</span></div>
+        <div class="row"><span class="lbl">Previsão se mantiver o ritmo</span><span class="num">iFood ~R$ 4k a 7k + Meta LP ~R$ 860 = <b>~R$ 5k a 8k</b></span></div>
+      </div>
+      <div class="callout warn">
+        <p><span class="tag hip">ATENÇÃO.</span> O gasto de dezembro do anúncio no iFood ainda não fechou aqui: o export do portal está parado desde <b>18/11</b>. Previsão feita pelo ritmo de novembro. Para travar no teto de R$ 3.500/mês, baixar o limite diário para R$ 117.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section>
+    <div class="sec-head">
+      <h2>Checklist (3 ações)</h2>
+      <span class="note">a evolução aparece na próxima atualização</span>
+    </div>
+    <div class="check">
+      <div class="item">
+        <div class="idx">1</div>
+        <div class="ib">
+          <h3>Previsão de investimento se mantiver como está <span class="pill good">entrou</span></h3>
+          <p>Já no painel: iFood <b>~R$ 4k a 7k</b> + Meta LP <b>~R$ 860</b>. Acima do teto de R$ 3.500/mês no ritmo de novembro. Para travar: limite diário em R$ 117.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="idx">2</div>
+        <div class="ib">
+          <h3>Link da sugestão de cardápio <span class="pill warn">pendente: link</span></h3>
+          <p>O gargalo é a conversão do cardápio (3,9% vs ~10% da concorrência), não a verba. A sugestão existe. Falta <b>hospedar como link</b>, igual a este painel, para abrir daqui.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="idx">3</div>
+        <div class="ib">
+          <h3>Pausar o campeão e reativar os cortes <span class="pill bad">a executar</span></h3>
+          <p>Renovar o campeão que está fadigando e subir os cortes indicados. O "Ninho" vive no conjunto de novembro (pausado): reativar exige recriar ele no conjunto de dezembro ou religar o conjunto antigo. <b>Decisão sua antes de eu mexer.</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    Conta ativa: Paveria 2 (act 255865010339454) · campanha de lead RISE LEADS BOTAFOGO IFOOD LP. Faturamento bruto = soma do valor dos itens dos pedidos concluídos, deduplicados pelo ID (cancelamentos fora). Fontes: export relatorio-pedidos do iFood (01 a 06/12 e novembro), histórico mês a mês do Portal do Parceiro, Meta Ads ao vivo. Criativos: quadro de capa dos reels (baixa resolução vinda do Meta). Me peça "atualiza o painel da Paveria" para regerar com os números novos.
+  </div>
+
+</div>
+
+<!-- modal -->
+<div class="backdrop" id="backdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <button class="mclose" id="mclose" aria-label="Fechar">&times;</button>
+    <div class="mtop">
+      <div class="mimg"><img id="mimg" alt=""></div>
+      <div>
+        <h3 id="mtitle"></h3>
+        <div class="mk" id="mk"></div>
+      </div>
+    </div>
+    <div class="mbody"><h4>Copy do anúncio</h4><div id="mcopy"></div></div>
+  </div>
+</div>
+
+<script>
+  var CREATIVES = [
+    { slug:"botafogo", name:"VIDEO · BOTAFOGO", status:"ACTIVE", role:"Campeão",
+      spend:"R$ 900,75", leads:"528", cpl:"R$ 1,71", ctr:"~3,3%",
+      note:"Carrega 92% dos leads. CTR caiu de 3,45% (nov) para 2,76% (dez): fadigando.",
+      copy:"🚨 NOVIDADE!\nAgora a Paveria está ainda mais perto de você 💛\n\nChegamos com delivery em Botafogo pra adoçar seus dias com nossos pavês, tortas, brownies e bolos 😍🍰\n\nJá pode pedir sem sair de casa ✨" },
+    { slug:"extra-sabores", name:"EXTRA · SABORES", status:"ACTIVE", role:"Novo",
+      spend:"R$ 36,96", leads:"21", cpl:"R$ 1,76", ctr:"~2,1%",
+      note:"Entrou agora, CPL competitivo com o campeão. Candidato a receber volume.",
+      copy:"🤎 Tem dias que a gente só precisa de um bom pavê!\n\nBrownie, Limão, Prestígio, Ninho com Nutella, Doce de Leite e muito mais. Na Paveria, tem sabor para todos os gostos e vontades.\n\nDifícil mesmo é escolher só um! 😋" },
+    { slug:"ninho-nutella", name:"VIDEO · NINHO COM NUTELLA", status:"PAUSED", role:"Pausado",
+      spend:"R$ 127,81", leads:"72", cpl:"R$ 1,78", ctr:"3,18%",
+      note:"Bom CPL quando rodou. Está no conjunto de novembro (pausado).",
+      copy:"🚨 NOVIDADE!\nAgora a Paveria está ainda mais perto de você 💛\n\nChegamos com delivery em Botafogo pra adoçar seus dias com nossos pavês, tortas, brownies e bolos 😍🍰" },
+    { slug:"cobertura-caindo", name:"VIDEO · COBERTURA CAINDO", status:"PAUSED", role:"Pausado",
+      spend:"sem gasto (30d)", leads:"—", cpl:"—", ctr:"—",
+      note:"Sem veiculação nos últimos 30 dias.",
+      copy:"Um pavê cheio de calda passando pelo seu feed 🤤\n\nMate a sua vontade agora 👇\nDelivery Zona Sul, Centro e Tijuca. Estamos no iFood todos os dias de 10:00 às 23:30." },
+    { slug:"4-mais-pedidos", name:"VIDEO · 4 MAIS PEDIDOS", status:"PAUSED", role:"Pausado",
+      spend:"sem gasto (30d)", leads:"—", cpl:"—", ctr:"—",
+      note:"Sem veiculação nos últimos 30 dias.",
+      copy:"🚨 Eles são os mais pedidos da Paveria!\n\n1° Galak · 2° Doce de Leite · 3° Ninho com Nutella · 4° Chocolate Duo\n\n👉 Já provou algum desses? Qual é o seu preferido?" }
+  ];
+
+  function statusPill(s){ return s==="ACTIVE" ? '<span class="pill on">no ar</span>' : '<span class="pill off">pausado</span>'; }
+
+  var grid = document.getElementById("cgrid");
+  CREATIVES.forEach(function(c, i){
+    var el = document.createElement("button");
+    el.className = "creative";
+    el.type = "button";
+    el.setAttribute("data-i", i);
+    el.innerHTML =
+      '<div class="thumb"><img src="assets/'+c.slug+'.jpg" alt="'+c.name+'" loading="lazy"><span class="play"></span><span class="st">'+statusPill(c.status)+'</span></div>'+
+      '<div class="cmeta"><p class="cn">'+c.name+'</p><div class="ck"><span>CPL <b>'+c.cpl+'</b></span><span>Leads <b>'+c.leads+'</b></span></div></div>';
+    el.addEventListener("click", function(){ openModal(i); });
+    grid.appendChild(el);
+  });
+
+  var backdrop = document.getElementById("backdrop");
+  function openModal(i){
+    var c = CREATIVES[i];
+    document.getElementById("mimg").src = "assets/"+c.slug+".jpg";
+    document.getElementById("mtitle").textContent = c.name;
+    document.getElementById("mk").innerHTML =
+      '<span>'+statusPill(c.status)+' · '+c.role+'</span>'+
+      '<span>Investido <b>'+c.spend+'</b></span>'+
+      '<span>Leads <b>'+c.leads+'</b> · CPL <b>'+c.cpl+'</b> · CTR <b>'+c.ctr+'</b></span>'+
+      '<span style="color:var(--ink3);margin-top:4px">'+c.note+'</span>';
+    document.getElementById("mcopy").textContent = c.copy;
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden","false");
+  }
+  function closeModal(){ backdrop.classList.remove("open"); backdrop.setAttribute("aria-hidden","true"); }
+  document.getElementById("mclose").addEventListener("click", closeModal);
+  backdrop.addEventListener("click", function(e){ if(e.target===backdrop) closeModal(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeModal(); });
+</script>
+</body>
+</html>
