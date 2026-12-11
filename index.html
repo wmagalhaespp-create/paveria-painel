@@ -92,7 +92,7 @@
   .dot.pre{background:var(--bar-pre)} .dot.camp{background:var(--bar)} .dot.rec{background:var(--bar-top)}
 
   /* grafico diario dez */
-  .chart{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;align-items:end;height:180px;margin-top:2px}
+  .chart{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;align-items:end;height:180px;margin-top:2px}
   .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;gap:6px}
   .col .cv{font-size:.7rem;color:var(--ink3);font-weight:600}
   .cbar{width:100%;max-width:44px;background:var(--bar);border-radius:6px 6px 2px 2px}
@@ -165,7 +165,7 @@
   .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:.8rem;line-height:1.7}
 
   @media (max-width:720px){ .tiles{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:520px){ .chart{height:150px;gap:6px} .mrow{grid-template-columns:48px 1fr} .modal .mtop{flex-direction:column} .modal .mvid{width:100%;max-width:240px;margin:0 auto;aspect-ratio:9/16} }
+  @media (max-width:520px){ .chart{height:150px;gap:3px} .chart .cv,.col .cl{font-size:.58rem} .cbar{border-radius:4px 4px 1px 1px} .mrow{grid-template-columns:48px 1fr} .modal .mtop{flex-direction:column} .modal .mvid{width:100%;max-width:240px;margin:0 auto;aspect-ratio:9/16} }
 </style>
 </head>
 <body>
@@ -175,29 +175,29 @@
     <p class="eyebrow">iFood · Botafogo</p>
     <h1>Paveria Botafogo</h1>
     <p class="sub">Painel do iFood Botafogo: faturamento mês a mês, vendas de dezembro, campanha de leads e criativos. Régua de leitura: a própria conta (histórico dela), não benchmark de mercado.</p>
-    <span class="stamp">Atualizado em <b>07/12/2026</b> · iFood 01 a 06/12, campanha ao vivo</span>
+    <span class="stamp">Atualizado em <b>11/12/2026</b> · iFood 01 a 10/12, campanha ao vivo</span>
   </header>
 
   <div class="tiles">
     <div class="tile">
-      <p class="k">Pedidos (01 a 06/12)</p>
-      <p class="v">162</p>
+      <p class="k">Pedidos (01 a 10/12)</p>
+      <p class="v">237</p>
       <p class="n">concluídos</p>
     </div>
     <div class="tile">
       <p class="k">Faturamento dez</p>
-      <p class="v">R$ 11.555</p>
-      <p class="n up">R$ 1.926/dia</p>
+      <p class="v">R$ 16.947</p>
+      <p class="n">R$ 1.695/dia</p>
     </div>
     <div class="tile">
       <p class="k">Ticket médio</p>
-      <p class="v">R$ 71,32</p>
-      <p class="n down">-1,5% vs nov (R$ 72,43)</p>
+      <p class="v">R$ 71,51</p>
+      <p class="n down">-1,3% vs nov (R$ 72,43)</p>
     </div>
     <div class="tile">
       <p class="k">Projeção do mês</p>
-      <p class="v">~R$ 57k</p>
-      <p class="n">no ritmo de novembro</p>
+      <p class="v">~R$ 56k</p>
+      <p class="n">fins de semana puxam</p>
     </div>
   </div>
 
@@ -222,10 +222,10 @@
       <div class="mrow"><div class="mname">Setembro</div><div class="mbar-wrap"><div class="mbar camp" style="width:94.8%"></div><span class="mval">R$ 51.985</span><span class="mvar up">+28,7%</span></div></div>
       <div class="mrow"><div class="mname">Outubro</div><div class="mbar-wrap"><div class="mbar camp" style="width:89.9%"></div><span class="mval">R$ 49.278</span><span class="mvar down">-5,2%</span></div></div>
       <div class="mrow"><div class="mname">Novembro</div><div class="mbar-wrap"><div class="mbar rec" style="width:100%"></div><span class="mval">R$ 54.827</span><span class="mvar up">+11,3%</span></div></div>
-      <div class="mrow"><div class="mname">Dezembro</div><div class="mbar-wrap"><div class="mbar ghost" style="width:21.1%"></div><span class="mval">R$ 11.555</span><span class="mvar" style="color:var(--ink3)">parcial, proj ~R$ 57k</span></div></div>
+      <div class="mrow"><div class="mname">Dezembro</div><div class="mbar-wrap"><div class="mbar ghost" style="width:30.9%"></div><span class="mval">R$ 16.947</span><span class="mvar" style="color:var(--ink3)">parcial, proj ~R$ 56k</span></div></div>
 
       <div class="callout">
-        <p><span class="tag fato">FATO.</span> Depois de cinco meses crescendo (março a julho) e um platô em setembro e outubro, <b>novembro foi o recorde do ano: R$ 54.827</b>, acima de setembro. Dezembro começou acima do ritmo de novembro.</p>
+        <p><span class="tag fato">FATO.</span> Depois de cinco meses crescendo (março a julho) e um platô em setembro e outubro, <b>novembro foi o recorde do ano: R$ 54.827</b>, acima de setembro. Dezembro, nos 10 primeiros dias, corre a R$ 1.695/dia, um pouco abaixo do ritmo de novembro (R$ 1.827/dia) por pegar mais dias de semana; o peso está nos fins de semana que ainda vêm (proj ~R$ 56k).</p>
       </div>
     </div>
   </section>
@@ -244,16 +244,20 @@
         <div class="col"><span class="cv">1.721</span><div class="cbar" style="height:57%"></div><span class="cl"><b>04</b>Sex · 23</span></div>
         <div class="col"><span class="cv">2.594</span><div class="cbar" style="height:85%"></div><span class="cl"><b>05</b>Sáb · 35</span></div>
         <div class="col peak"><span class="cv">3.038</span><div class="cbar" style="height:100%"></div><span class="cl"><b>06</b>Dom · 45</span></div>
+        <div class="col"><span class="cv">1.517</span><div class="cbar" style="height:50%"></div><span class="cl"><b>07</b>Seg · 20</span></div>
+        <div class="col"><span class="cv">1.502</span><div class="cbar" style="height:49%"></div><span class="cl"><b>08</b>Ter · 19</span></div>
+        <div class="col"><span class="cv">1.398</span><div class="cbar" style="height:46%"></div><span class="cl"><b>09</b>Qua · 21</span></div>
+        <div class="col"><span class="cv">976</span><div class="cbar" style="height:32%"></div><span class="cl"><b>10</b>Qui · 15</span></div>
       </div>
     </div>
     <div class="card">
       <div class="rows">
-        <div class="row"><span class="lbl">Média por dia da semana</span><span class="num">Dom R$ 2.664 · Sáb R$ 2.480 · Sex R$ 1.757</span></div>
-        <div class="row"><span class="lbl">Dias fracos</span><span class="num">Qui R$ 1.224 · Seg R$ 1.274 · Ter R$ 1.482</span></div>
-        <div class="row"><span class="lbl">Ritmo vs novembro</span><span class="num">R$ 1.926/dia vs R$ 1.827/dia</span></div>
+        <div class="row"><span class="lbl">Média por dia da semana</span><span class="num">Dom R$ 2.573 · Sáb R$ 2.418 · Sex R$ 1.757</span></div>
+        <div class="row"><span class="lbl">Dias fracos</span><span class="num">Qui R$ 1.175 · Seg R$ 1.335 · Ter R$ 1.352</span></div>
+        <div class="row"><span class="lbl">Ritmo vs novembro</span><span class="num">R$ 1.695/dia vs R$ 1.827/dia</span></div>
       </div>
       <div class="callout warn">
-        <p><span class="tag fato">FATO.</span> O incentivo do iFood subiu de R$ 4,39 para R$ 6,27 por pedido (+43%) e o da loja caiu de R$ 3,93 para R$ 0,52. O iFood está bancando a promoção; a loja protegeu a margem.</p>
+        <p><span class="tag fato">FATO.</span> O incentivo do iFood subiu de R$ 4,43 para R$ 5,84 por pedido (+32%) e o da loja caiu de R$ 3,87 para R$ 0,39. O iFood está bancando a promoção; a loja protegeu a margem.</p>
         <p><span class="tag hip">HIPÓTESE.</span> Parte da força do fim de semana vem desse subsídio maior do iFood, não só do anúncio. Vale olhar se, quando o iFood tira o subsídio, sábado e domingo seguram.</p>
       </div>
     </div>
@@ -273,13 +277,13 @@
             <tr><td>Setembro</td><td>R$ 659</td><td>468</td><td><span class="pill good">R$ 1,41</span></td><td>3,88%</td></tr>
             <tr><td>Outubro</td><td>R$ 1.000</td><td>600</td><td>R$ 1,67</td><td>2,68%</td></tr>
             <tr><td>Novembro</td><td>R$ 1.000</td><td>597</td><td>R$ 1,67</td><td>3,21%</td></tr>
-            <tr class="now"><td>Dezembro (01 a 07)</td><td>R$ 199</td><td>80</td><td><span class="pill bad">R$ 2,49</span></td><td>2,79%</td></tr>
+            <tr class="now"><td>Dezembro (01 a 10)</td><td>R$ 316</td><td>149</td><td><span class="pill warn">R$ 2,12</span></td><td>2,85%</td></tr>
           </tbody>
         </table>
       </div>
       <div class="callout">
-        <p><span class="tag fato">FATO.</span> O CPL saiu de R$ 1,41 (set) e R$ 1,67 (out/nov) para <b>R$ 2,49 em dezembro</b>: +49% contra o próprio histórico da conta. Parece barato em absoluto, mas comparativamente piorou.</p>
-        <p><span class="tag hip">HIPÓTESE.</span> O criativo campeão está fadigando (CTR caindo) e carrega quase todo o lead. Renovar o corte do campeão e deixar os novos pegarem volume tende a trazer o CPL de volta.</p>
+        <p><span class="tag fato">FATO.</span> O CPL de dezembro está em <b>R$ 2,12 (01 a 10)</b>, ainda acima dos R$ 1,67 de out/nov (+27%), mas já recuou do pico de R$ 2,49 da primeira semana.</p>
+        <p><span class="tag hip">HIPÓTESE.</span> O campeão BOTAFOGO carrega ~95% dos leads (CPL R$ 1,70). Dar volume ao EXTRA SABORES (CPL R$ 1,82) e renovar o corte do campeão tende a trazer o CPL de volta pro patamar da conta.</p>
       </div>
     </div>
   </section>
@@ -339,7 +343,7 @@
         <div class="idx">1</div>
         <div class="ib">
           <h3>Previsão de investimento se mantiver como está <span class="pill good">entrou</span></h3>
-          <p>Já no painel: iFood <b>~R$ 4k a 7k</b> + Meta LP <b>~R$ 860</b>. Acima do teto de R$ 3.500/mês no ritmo de novembro. Para travar: limite diário em R$ 117.</p>
+          <p>Já no painel: iFood <b>~R$ 4k a 7k</b> + Meta LP <b>~R$ 980</b>. Acima do teto de R$ 3.500/mês no ritmo de novembro. Para travar: limite diário em R$ 117.</p>
         </div>
       </div>
       <div class="item">
@@ -353,14 +357,14 @@
         <div class="idx">3</div>
         <div class="ib">
           <h3>Pausar o campeão e reativar os cortes <span class="pill bad">a executar</span></h3>
-          <p>Renovar o campeão que está fadigando e subir os cortes indicados. O "Ninho" vive no conjunto de novembro (pausado): reativar exige recriar ele no conjunto de dezembro ou religar o conjunto antigo. <b>Decisão sua antes de eu mexer.</b></p>
+          <p>O EXTRA SABORES já entrou e está com bom CPL (<b>R$ 1,82</b>); falta dar mais volume a ele e renovar o corte do campeão, que ainda concentra <b>~95% dos leads</b>. O "Ninho" vive no conjunto de novembro (pausado): reativar exige recriar ele no conjunto de dezembro ou religar o conjunto antigo. <b>Decisão sua antes de eu mexer.</b></p>
         </div>
       </div>
     </div>
   </section>
 
   <div class="foot">
-    Conta ativa: Paveria 2 (act 255865010339454) · campanha de lead RISE LEADS BOTAFOGO IFOOD LP. Faturamento bruto = soma do valor dos itens dos pedidos concluídos, deduplicados pelo ID (cancelamentos fora). Fontes: export relatorio-pedidos do iFood (01 a 06/12 e novembro), histórico mês a mês do Portal do Parceiro, Meta Ads ao vivo. Criativos: os reels tocam dentro do painel (clique no card para assistir). Me peça "atualiza o painel da Paveria" para regerar com os números novos.
+    Conta ativa: Paveria 2 (act 255865010339454) · campanha de lead RISE LEADS BOTAFOGO IFOOD LP. Faturamento bruto = soma do valor dos itens dos pedidos concluídos, deduplicados pelo ID (cancelamentos fora). Fontes: export relatorio-pedidos do iFood (01 a 10/12 e novembro), histórico mês a mês do Portal do Parceiro, Meta Ads ao vivo. Criativos: os reels tocam dentro do painel (clique no card para assistir). Me peça "atualiza o painel da Paveria" para regerar com os números novos.
   </div>
 
 </div>
@@ -383,16 +387,16 @@
 <script>
   var CREATIVES = [
     { slug:"botafogo", name:"VIDEO · BOTAFOGO", status:"ACTIVE", role:"Campeão",
-      spend:"R$ 900,75", leads:"528", cpl:"R$ 1,71", ctr:"~3,3%",
-      note:"Carrega 92% dos leads. CTR caiu de 3,45% (nov) para 2,76% (dez): fadigando.",
+      spend:"R$ 978,54", leads:"576", cpl:"R$ 1,70", ctr:"~3,3%",
+      note:"Carrega ~95% dos leads. CTR 30d ~3,3%: ainda forte, mas concentra quase todo o volume (risco de fadiga se não renovar).",
       copy:"🚨 NOVIDADE!\nAgora a Paveria está ainda mais perto de você 💛\n\nChegamos com delivery em Botafogo pra adoçar seus dias com nossos pavês, tortas, brownies e bolos 😍🍰\n\nJá pode pedir sem sair de casa ✨" },
     { slug:"extra-sabores", name:"EXTRA · SABORES", status:"ACTIVE", role:"Novo",
-      spend:"R$ 36,96", leads:"21", cpl:"R$ 1,76", ctr:"~2,1%",
-      note:"Entrou agora, CPL competitivo com o campeão. Candidato a receber volume.",
+      spend:"R$ 43,56", leads:"24", cpl:"R$ 1,82", ctr:"~2,1%",
+      note:"Melhor CPL depois do campeão. Candidato a receber mais volume.",
       copy:"🤎 Tem dias que a gente só precisa de um bom pavê!\n\nBrownie, Limão, Prestígio, Ninho com Nutella, Doce de Leite e muito mais. Na Paveria, tem sabor para todos os gostos e vontades.\n\nDifícil mesmo é escolher só um! 😋" },
     { slug:"ninho-nutella", name:"VIDEO · NINHO COM NUTELLA", status:"PAUSED", role:"Pausado",
-      spend:"R$ 127,81", leads:"72", cpl:"R$ 1,78", ctr:"3,18%",
-      note:"Bom CPL quando rodou. Está no conjunto de novembro (pausado).",
+      spend:"R$ 13,94", leads:"5", cpl:"R$ 2,79", ctr:"2,89%",
+      note:"Rodou pouco nos últimos 30 dias (conjunto de novembro, pausado).",
       copy:"🚨 NOVIDADE!\nAgora a Paveria está ainda mais perto de você 💛\n\nChegamos com delivery em Botafogo pra adoçar seus dias com nossos pavês, tortas, brownies e bolos 😍🍰" },
     { slug:"cobertura-caindo", name:"VIDEO · COBERTURA CAINDO", status:"PAUSED", role:"Pausado",
       spend:"sem gasto (30d)", leads:"—", cpl:"—", ctr:"—",
