@@ -78,12 +78,12 @@
   /* barras mensais */
   .mrow{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;margin:0 0 9px}
   .mname{font-size:.82rem;color:var(--ink2);text-align:right;font-weight:600}
-  .mbar-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+  .mbar-wrap{display:grid;grid-template-columns:1fr 72px 52px;gap:8px;align-items:center;min-width:0}
   .mbar{height:22px;border-radius:0 5px 5px 0;min-width:4px;background:var(--bar-pre)}
   .mbar.camp{background:var(--bar)}
   .mbar.rec{background:var(--bar-top)}
   .mbar.ghost{background:repeating-linear-gradient(135deg,var(--bar-ghost),var(--bar-ghost) 5px,transparent 5px,transparent 10px);border:1px dashed var(--line)}
-  .mval{font-size:.82rem;color:var(--ink);font-weight:600;white-space:nowrap}
+  .mval{font-size:.82rem;color:var(--ink);font-weight:600;white-space:nowrap;text-align:right}
   .mvar{font-size:.74rem;white-space:nowrap}
   .mvar.up{color:var(--good)} .mvar.down{color:var(--bad)}
   .legend{display:flex;gap:16px;flex-wrap:wrap;margin:2px 0 16px;font-size:.78rem;color:var(--ink2)}
@@ -222,7 +222,7 @@
       <div class="mrow"><div class="mname">Setembro</div><div class="mbar-wrap"><div class="mbar camp" style="width:94.8%"></div><span class="mval">R$ 51.985</span><span class="mvar up">+28,7%</span></div></div>
       <div class="mrow"><div class="mname">Outubro</div><div class="mbar-wrap"><div class="mbar camp" style="width:89.9%"></div><span class="mval">R$ 49.278</span><span class="mvar down">-5,2%</span></div></div>
       <div class="mrow"><div class="mname">Novembro</div><div class="mbar-wrap"><div class="mbar rec" style="width:100%"></div><span class="mval">R$ 54.827</span><span class="mvar up">+11,3%</span></div></div>
-      <div class="mrow"><div class="mname">Dezembro</div><div class="mbar-wrap"><div class="mbar ghost" style="width:30.9%"></div><span class="mval">R$ 16.947</span><span class="mvar" style="color:var(--ink3)">parcial, proj ~R$ 56k</span></div></div>
+      <div class="mrow"><div class="mname">Dezembro</div><div class="mbar-wrap"><div class="mbar ghost" style="width:30.9%"></div><span class="mval">R$ 16.947</span><span class="mvar" style="color:var(--ink3)">parcial</span></div></div>
 
       <div class="callout">
         <p><span class="tag fato">FATO.</span> Depois de cinco meses crescendo (março a julho) e um platô em setembro e outubro, <b>novembro foi o recorde do ano: R$ 54.827</b>, acima de setembro. Dezembro, nos 10 primeiros dias, corre a R$ 1.695/dia, um pouco abaixo do ritmo de novembro (R$ 1.827/dia) por pegar mais dias de semana; o peso está nos fins de semana que ainda vêm (proj ~R$ 56k).</p>
