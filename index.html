@@ -92,7 +92,7 @@
   .dot.pre{background:var(--bar-pre)} .dot.camp{background:var(--bar)} .dot.rec{background:var(--bar-top)}
 
   /* grafico diario dez */
-  .chart{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;align-items:end;height:180px;margin-top:2px}
+  .chart{display:grid;grid-template-columns:repeat(22,1fr);gap:3px;align-items:end;height:180px;margin-top:2px}
   .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;gap:6px}
   .col .cv{font-size:.7rem;color:var(--ink3);font-weight:600}
   .cbar{width:100%;max-width:44px;background:var(--bar);border-radius:6px 6px 2px 2px}
@@ -165,7 +165,7 @@
   .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:.8rem;line-height:1.7}
 
   @media (max-width:720px){ .tiles{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:520px){ .chart{height:150px;gap:3px} .chart .cv,.col .cl{font-size:.58rem} .cbar{border-radius:4px 4px 1px 1px} .mrow{grid-template-columns:48px 1fr} .modal .mtop{flex-direction:column} .modal .mvid{width:100%;max-width:240px;margin:0 auto;aspect-ratio:9/16} }
+  @media (max-width:520px){ .chart{height:150px;gap:2px} .chart .cv,.col .cl{font-size:.58rem} .cbar{border-radius:4px 4px 1px 1px} .mrow{grid-template-columns:48px 1fr} .modal .mtop{flex-direction:column} .modal .mvid{width:100%;max-width:240px;margin:0 auto;aspect-ratio:9/16} }
 </style>
 </head>
 <body>
@@ -175,24 +175,24 @@
     <p class="eyebrow">iFood · Botafogo</p>
     <h1>Paveria Botafogo</h1>
     <p class="sub">Painel do iFood Botafogo: faturamento mês a mês, vendas de dezembro, campanha de leads e criativos. Régua de leitura: a própria conta (histórico dela), não benchmark de mercado.</p>
-    <span class="stamp">Atualizado em <b>21/12/2026</b> · iFood 01 a 20/12 · Meta até 20/12</span>
+    <span class="stamp">Atualizado em <b>23/12/2026</b> · iFood 01 a 22/12 · Meta até 20/12</span>
   </header>
 
   <div class="tiles">
     <div class="tile">
-      <p class="k">Pedidos (01 a 20/12)</p>
-      <p class="v">455</p>
+      <p class="k">Pedidos (01 a 22/12)</p>
+      <p class="v">487</p>
       <p class="n">concluídos</p>
     </div>
     <div class="tile">
       <p class="k">Faturamento dez</p>
-      <p class="v">R$ 34.279</p>
-      <p class="n">R$ 1.714/dia</p>
+      <p class="v">R$ 36.993</p>
+      <p class="n">R$ 1.681/dia</p>
     </div>
     <div class="tile">
       <p class="k">Ticket médio</p>
-      <p class="v">R$ 75,34</p>
-      <p class="n up">+4,0% vs nov (R$ 72,43)</p>
+      <p class="v">R$ 75,96</p>
+      <p class="n up">+4,9% vs nov (R$ 72,43)</p>
     </div>
     <div class="tile">
       <p class="k">Projeção do mês</p>
@@ -222,10 +222,10 @@
       <div class="mrow"><div class="mname">Setembro</div><div class="mbar-wrap"><div class="mbar camp" style="width:94.8%"></div><span class="mval">R$ 51.985</span><span class="mvar up">+28,7%</span></div></div>
       <div class="mrow"><div class="mname">Outubro</div><div class="mbar-wrap"><div class="mbar camp" style="width:89.9%"></div><span class="mval">R$ 49.278</span><span class="mvar down">-5,2%</span></div></div>
       <div class="mrow"><div class="mname">Novembro</div><div class="mbar-wrap"><div class="mbar rec" style="width:100%"></div><span class="mval">R$ 54.827</span><span class="mvar up">+11,3%</span></div></div>
-      <div class="mrow"><div class="mname">Dezembro</div><div class="mbar-wrap"><div class="mbar ghost" style="width:62.5%"></div><span class="mval">R$ 34.279</span><span class="mvar" style="color:var(--ink3)">parcial</span></div></div>
+      <div class="mrow"><div class="mname">Dezembro</div><div class="mbar-wrap"><div class="mbar ghost" style="width:67.5%"></div><span class="mval">R$ 36.993</span><span class="mvar" style="color:var(--ink3)">parcial</span></div></div>
 
       <div class="callout">
-        <p><span class="tag fato">FATO.</span> Depois de cinco meses crescendo (março a julho) e um platô em setembro e outubro, <b>novembro foi o recorde do ano: R$ 54.827</b>, acima de setembro. Dezembro, nos 20 primeiros dias, corre a R$ 1.714/dia, ainda um pouco abaixo do ritmo de novembro (R$ 1.827/dia); no ritmo de agora fecha <b>perto de novembro (proj ~R$ 52k)</b>, com o Natal (23 a 25) podendo puxar o fim do mês.</p>
+        <p><span class="tag fato">FATO.</span> Depois de cinco meses crescendo (março a julho) e um platô em setembro e outubro, <b>novembro foi o recorde do ano: R$ 54.827</b>, acima de setembro. Dezembro, nos 22 primeiros dias, corre a R$ 1.681/dia, ainda um pouco abaixo do ritmo de novembro (R$ 1.827/dia); no ritmo de agora fecha <b>perto de novembro (proj ~R$ 52k)</b>, com o Natal (23 a 25) podendo puxar o fim do mês.</p>
       </div>
     </div>
   </section>
@@ -258,17 +258,19 @@
         <div class="col"><span class="cv">1.410</span><div class="cbar" style="height:46%"></div><span class="cl"><b>18</b>Sex · 18</span></div>
         <div class="col"><span class="cv">2.642</span><div class="cbar" style="height:87%"></div><span class="cl"><b>19</b>Sáb · 28</span></div>
         <div class="col"><span class="cv">2.466</span><div class="cbar" style="height:81%"></div><span class="cl"><b>20</b>Dom · 32</span></div>
+        <div class="col"><span class="cv">1.105</span><div class="cbar" style="height:36%"></div><span class="cl"><b>21</b>Seg · 15</span></div>
+        <div class="col"><span class="cv">1.609</span><div class="cbar" style="height:53%"></div><span class="cl"><b>22</b>Ter · 17</span></div>
       </div>
     </div>
     <div class="card">
       <div class="rows">
         <div class="row"><span class="lbl">Média por dia da semana</span><span class="num">Dom R$ 2.627 · Sáb R$ 2.231</span></div>
-        <div class="row"><span class="lbl">Dias fracos</span><span class="num">Seg R$ 1.136 · Ter R$ 1.393 · Qui R$ 1.411</span></div>
-        <div class="row"><span class="lbl">Ritmo vs novembro</span><span class="num">R$ 1.714/dia vs R$ 1.827/dia</span></div>
+        <div class="row"><span class="lbl">Dias fracos</span><span class="num">Seg R$ 1.126 · Qui R$ 1.411 · Ter R$ 1.447</span></div>
+        <div class="row"><span class="lbl">Ritmo vs novembro</span><span class="num">R$ 1.681/dia vs R$ 1.827/dia</span></div>
       </div>
       <div class="callout warn">
-        <p><span class="tag fato">FATO.</span> No mês (01 a 20) o incentivo do iFood está em R$ 5,47 por pedido e o da loja em R$ 1,32. Mas o quadro virou na segunda metade: de 14 a 20 o iFood recuou o subsídio (R$ 4,19 por pedido, contra R$ 6,10 na primeira dezena) e a loja passou a bancar mais (R$ 3,06 por pedido).</p>
-        <p><span class="tag hip">HIPÓTESE.</span> O terceiro fim de semana recuperou no sábado (19/12 R$ 2.642, perto do 05/12 e bem acima do 12/12 R$ 1.458), e o domingo 20/12 (R$ 2.466) ficou no patamar do 13/12. A segunda 14/12 (R$ 755) foi o dia mais fraco do mês. Vale seguir de olho se o iFood recuando o subsídio pesa no ritmo dos próximos fins de semana.</p>
+        <p><span class="tag fato">FATO.</span> No mês (01 a 22) o incentivo do iFood está em R$ 5,36 por pedido e o da loja em R$ 1,28. O quadro virou na segunda metade: de 14/12 em diante o iFood recuou o subsídio (R$ 4,11 por pedido, contra R$ 5,84 na primeira dezena) e a loja passou a bancar mais (R$ 2,66 por pedido).</p>
+        <p><span class="tag hip">HIPÓTESE.</span> O terceiro fim de semana recuperou no sábado (19/12 R$ 2.642, perto do 05/12 e bem acima do 12/12 R$ 1.458), e o domingo 20/12 (R$ 2.466) ficou no patamar do 13/12. As segundas seguem fracas (14/12 R$ 755 e 21/12 R$ 1.105, os dois dias mais fracos do mês). Vale seguir de olho se o iFood recuando o subsídio pesa no ritmo dos próximos fins de semana.</p>
       </div>
     </div>
   </section>
@@ -321,12 +323,12 @@
             <tr><td>Setembro</td><td>R$ 4.489</td><td>R$ 28.004</td><td><span class="pill good">6,2x</span></td><td>8,6%</td></tr>
             <tr><td>Outubro</td><td>R$ 2.849</td><td>R$ 17.569</td><td><span class="pill good">6,2x</span></td><td>5,8%</td></tr>
             <tr><td>Novembro <span style="color:var(--ink3);font-size:.8em">até 18/11</span></td><td>R$ 4.260</td><td>R$ 14.359</td><td><span class="pill bad">3,4x</span></td><td>12,9%</td></tr>
-            <tr class="now"><td>Dezembro <span style="color:var(--ink3);font-size:.8em">01 a 20</span></td><td>R$ 2.058</td><td>R$ 10.494</td><td><span class="pill good">5,1x</span></td><td>6,0%</td></tr>
+            <tr class="now"><td>Dezembro <span style="color:var(--ink3);font-size:.8em">01 a 22</span></td><td>R$ 2.252</td><td>R$ 11.764</td><td><span class="pill good">5,2x</span></td><td>6,1%</td></tr>
           </tbody>
         </table>
       </div>
       <div class="callout">
-        <p><span class="tag fato">FATO.</span> O ROAS tinha caído de 6,2x (set/out) para 3,4x em novembro, gastando mais (R$ 4.260): novembro furou a régua (a conta pede <b>ROAS ≥ 5x, custo por pedido ≤ R$ 15 e anúncio ≤ ~9% do bruto</b>). <b>Em dezembro (01 a 20) o ROAS subiu pra 5,1x e o custo por pedido ficou em R$ 14,81</b>, com a Débora rodando ~R$ 103/dia (era ~R$ 236 em novembro). <b>De volta na régua</b>: os três limites estão dentro (ROAS 5,1x, custo R$ 14,81, investido 6,0% do bruto).</p>
+        <p><span class="tag fato">FATO.</span> O ROAS tinha caído de 6,2x (set/out) para 3,4x em novembro, gastando mais (R$ 4.260): novembro furou a régua (a conta pede <b>ROAS ≥ 5x, custo por pedido ≤ R$ 15 e anúncio ≤ ~9% do bruto</b>). <b>Em dezembro (01 a 22) o ROAS subiu pra 5,2x e o custo por pedido ficou em R$ 14,62</b>, com a Débora rodando ~R$ 102/dia (era ~R$ 236 em novembro). <b>De volta na régua</b>: os três limites estão dentro (ROAS 5,2x, custo R$ 14,62, investido 6,1% do bruto).</p>
       </div>
     </div>
     <div class="card">
@@ -335,17 +337,17 @@
         <table>
           <thead><tr><th>Turno</th><th>Pedidos via anúncio</th><th>% do total</th></tr></thead>
           <tbody>
-            <tr class="now"><td>Jantar (17h às 0h)</td><td>110</td><td>79%</td></tr>
-            <tr><td>Almoço (10h às 15h)</td><td>17</td><td>12%</td></tr>
-            <tr><td>Tarde (15h às 17h)</td><td>12</td><td>9%</td></tr>
+            <tr class="now"><td>Jantar (17h às 0h)</td><td>164</td><td>76%</td></tr>
+            <tr><td>Almoço (10h às 15h)</td><td>28</td><td>13%</td></tr>
+            <tr><td>Tarde (15h às 17h)</td><td>23</td><td>11%</td></tr>
             <tr><td>Manhã e madrugada</td><td>0</td><td>0%</td></tr>
-            <tr><td>Total</td><td>139</td><td>100%</td></tr>
+            <tr><td>Total</td><td>215</td><td>100%</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin:8px 0 0;font-size:.76rem;color:var(--ink3)">Pedidos atribuídos ao anúncio por turno (01 a 20/12). O iFood não abre o gasto nem a venda por horário neste relatório, só a contagem de pedidos.</p>
+      <p style="margin:8px 0 0;font-size:.76rem;color:var(--ink3)">Pedidos atribuídos ao anúncio por turno (recorte do iFood, últimos 30 dias). O iFood só agrega por turno nesse recorte; não abre o gasto nem a venda por horário, só a contagem de pedidos.</p>
       <div class="callout">
-        <p><span class="tag fato">RECOMENDAÇÃO.</span> Priorizar o anúncio no jantar, <b>a partir das 17h</b>: é onde está <b>79% dos pedidos</b> atribuídos ao anúncio. Tarde e manhã rendem pouco (juntas, 9% dos pedidos, e a manhã praticamente zero). Concentrar a entrega do anúncio de 17h em diante acompanha onde a demanda de sobremesa realmente acontece.</p>
+        <p><span class="tag fato">RECOMENDAÇÃO.</span> Priorizar o anúncio no jantar, <b>a partir das 17h</b>: é onde está <b>76% dos pedidos</b> atribuídos ao anúncio. Tarde e manhã rendem pouco (a manhã praticamente zero). Concentrar a entrega do anúncio de 17h em diante acompanha onde a demanda de sobremesa realmente acontece.</p>
       </div>
     </div>
     <div class="card">
@@ -353,11 +355,11 @@
       <div class="rows">
         <div class="row"><span class="lbl">Teto configurado hoje</span><span class="num">R$ 380/dia (~R$ 11,4k/mês)</span></div>
         <div class="row"><span class="lbl">Recomendação RISE</span><span class="num">R$ 117/dia = R$ 3.500/mês</span></div>
-        <div class="row"><span class="lbl">Pace de dezembro (01 a 20)</span><span class="num" style="color:var(--good)">~R$ 103/dia → ~R$ 3,2k/mês</span></div>
+        <div class="row"><span class="lbl">Pace de dezembro (01 a 22)</span><span class="num" style="color:var(--good)">~R$ 102/dia → ~R$ 3,2k/mês</span></div>
         <div class="row"><span class="lbl">Previsão se mantiver o ritmo</span><span class="num">iFood ~R$ 3,2k + Meta LP ~R$ 980 = <b>~R$ 4,2k</b></span></div>
       </div>
       <div class="callout">
-        <p><span class="tag fato">ATUALIZADO.</span> Fechado com o export do Portal de <b>01 a 20/12</b>: a Débora roda ~R$ 103/dia (R$ 2.058 no total), abaixo do teto recomendado. Mantendo isso, o anúncio fecha dezembro em <b>~R$ 3,2k</b>, dentro dos R$ 3.500/mês. ROAS do mês 5,1x (R$ 10.494 em venda atribuída ao anúncio).</p>
+        <p><span class="tag fato">ATUALIZADO.</span> Fechado com o export do Portal de <b>01 a 22/12</b>: a Débora roda ~R$ 102/dia (R$ 2.252 no total), abaixo do teto recomendado. Mantendo isso, o anúncio fecha dezembro em <b>~R$ 3,2k</b>, dentro dos R$ 3.500/mês. ROAS do mês 5,2x (R$ 11.764 em venda atribuída ao anúncio).</p>
       </div>
     </div>
   </section>
@@ -373,7 +375,7 @@
         <div class="idx">1</div>
         <div class="ib">
           <h3>Previsão de investimento se mantiver como está <span class="pill good">atualizado</span></h3>
-          <p>Com o export novo (01 a 20/12): iFood <b>~R$ 3,2k</b> + Meta LP <b>~R$ 980</b> = <b>~R$ 4,2k</b>. Dentro do teto de R$ 3.500/mês, a Débora roda ~R$ 103/dia e o ROAS subiu pra 5,1x.</p>
+          <p>Com o export novo (01 a 22/12): iFood <b>~R$ 3,2k</b> + Meta LP <b>~R$ 980</b> = <b>~R$ 4,2k</b>. Dentro do teto de R$ 3.500/mês, a Débora roda ~R$ 102/dia e o ROAS está em 5,2x.</p>
         </div>
       </div>
       <div class="item">
@@ -394,14 +396,14 @@
         <div class="idx">4</div>
         <div class="ib">
           <h3>Priorizar o anúncio no jantar (após 17h) <span class="pill warn">a fazer</span></h3>
-          <p>79% dos pedidos do anúncio saem no jantar; tarde e manhã rendem pouco (juntas, 9%). Programar o anúncio dentro do iFood pra rodar forte <b>de 17h em diante</b>, acompanhando onde a demanda acontece.</p>
+          <p>76% dos pedidos do anúncio saem no jantar; tarde e manhã rendem pouco (a manhã quase zero). Programar o anúncio dentro do iFood pra rodar forte <b>de 17h em diante</b>, acompanhando onde a demanda acontece.</p>
         </div>
       </div>
     </div>
   </section>
 
   <div class="foot">
-    Conta ativa: Paveria 2 (act 255865010339454) · campanha de lead RISE LEADS BOTAFOGO IFOOD LP. Faturamento bruto = soma do valor dos itens dos pedidos concluídos, deduplicados pelo ID (cancelamentos fora). Fontes: export relatorio-pedidos do iFood (01 a 20/12 e novembro), export de desempenho do anúncio do Portal (01 a 20/12), histórico mês a mês do Portal do Parceiro, Meta Ads ao vivo. Criativos: os reels tocam dentro do painel (clique no card para assistir). Me peça "atualiza o painel da Paveria" para regerar com os números novos.
+    Conta ativa: Paveria 2 (act 255865010339454) · campanha de lead RISE LEADS BOTAFOGO IFOOD LP. Faturamento bruto = soma do valor dos itens dos pedidos concluídos, deduplicados pelo ID (cancelamentos fora). Fontes: export relatorio-pedidos do iFood (01 a 22/12 e novembro), export de desempenho do anúncio do Portal (01 a 22/12), histórico mês a mês do Portal do Parceiro, Meta Ads ao vivo. Criativos: os reels tocam dentro do painel (clique no card para assistir). Me peça "atualiza o painel da Paveria" para regerar com os números novos.
   </div>
 
 </div>
